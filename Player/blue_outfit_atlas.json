@@ -1,0 +1,17 @@
+{
+    "frames": [
+        {
+            "filename": "blue_outfit",
+            "frame": {
+                "w": 512,
+                "h": 512,
+                "x": 0,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        }
+    ]
+}

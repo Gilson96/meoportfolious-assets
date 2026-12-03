@@ -1,0 +1,37 @@
+{
+  "frames": {
+    "market": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 165,
+        "h": 165
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 165,
+        "h": 165
+      },
+      "sourceSize": {
+        "w": 165,
+        "h": 165
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  },
+  "meta": {
+    "image": "market.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 165,
+      "h": 165
+    },
+    "scale": "1"
+  }
+}

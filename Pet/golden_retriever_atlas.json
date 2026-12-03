@@ -1,0 +1,108 @@
+{
+    "frames": [
+        {
+            "filename": "south",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 0,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "south-east",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 92,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "east",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 184,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "north-east",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 276,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "north",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 368,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "north-west",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 460,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "west",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 552,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        },
+        {
+            "filename": "south-west",
+            "frame": {
+                "w": 92,
+                "h": 92,
+                "x": 644,
+                "y": 0
+            },
+            "anchor": {
+                "x": 0.5,
+                "y": 0.5
+            }
+        }
+    ]
+}
