@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+         background: #18171c; color: #f2d58a; font-family: 'Press Start 2P', monospace; font-size: 12px; user-select: none; }
+  canvas { width: min(92vw, 70vh); aspect-ratio: 1; background: #26232d; border: 4px solid #c48a55; image-rendering: pixelated; }
+  .hud { display: flex; gap: 24px; }
+  .hint { color: #a89868; font-size: 9px; text-align: center; line-height: 1.8; }
+</style>
+</head>
+<body>
+<div class="hud"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div>
+<canvas id="board" width="320" height="320"></canvas>
+<div class="hint">ARROWS / WASD TO MOVE<br>ENTER TO START · ESC TO LEAVE</div>
+<script>
+(function () {
+  var SIZE = 20, CELL = 16, STEP_MS = 120;
+  var canvas = document.getElementById('board'), ctx = canvas.getContext('2d');
+  var scoreEl = document.getElementById('score'), bestEl = document.getElementById('best');
+  var best = Number(localStorage.getItem('snake-best') || 0);
+  var snake, dir, nextDir, food, score, alive, timer;
+  bestEl.textContent = best;
+
+  function placeFood() {
+    do {
+      food = { x: Math.floor(Math.random() * SIZE), y: Math.floor(Math.random() * SIZE) };
+    } while (snake.some(function (part) { return part.x === food.x && part.y === food.y; }));
+  }
+
+  function start() {
+    snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+    dir = nextDir = { x: 1, y: 0 };
+    score = 0; alive = true;
+    scoreEl.textContent = 0;
+    placeFood();
+    clearInterval(timer);
+    timer = setInterval(step, STEP_MS);
+    draw();
+  }
+
+  function step() {
+    dir = nextDir;
+    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    var hitWall = head.x < 0 || head.y < 0 || head.x >= SIZE || head.y >= SIZE;
+    var hitSelf = snake.some(function (part) { return part.x === head.x && part.y === head.y; });
+    if (hitWall || hitSelf) return gameOver();
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      score += 1; scoreEl.textContent = score; placeFood();
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+
+  function gameOver() {
+    alive = false; clearInterval(timer);
+    if (score > best) { best = score; localStorage.setItem('snake-best', best); bestEl.textContent = best; }
+    draw();
+  }
+
+  function draw() {
+    ctx.fillStyle = '#26232d'; ctx.fillRect(0, 0, 320, 320);
+    if (!snake) { return message('PRESS ENTER'); }
+    ctx.fillStyle = '#e05a47'; ctx.fillRect(food.x * CELL + 2, food.y * CELL + 2, CELL - 4, CELL - 4);
+    snake.forEach(function (part, i) {
+      ctx.fillStyle = i === 0 ? '#9be56b' : '#5fb84a';
+      ctx.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2);
+    });
+    if (!alive) message('GAME OVER');
+  }
+
+  function message(text) {
+    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 130, 320, 60);
+    ctx.fillStyle = '#f2d58a'; ctx.font = '14px "Press Start 2P", monospace'; ctx.textAlign = 'center';
+    ctx.fillText(text, 160, 166);
+  }
+
+  var KEYS = {
+    ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1],
+    ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
+  };
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { parent.postMessage({ type: 'close-arcade' }, '*'); return; }
+    if (event.key === 'Enter' && (!snake || !alive)) { start(); return; }
+    var move = KEYS[event.key];
+    if (!move || !alive) return;
+    event.preventDefault();
+    // a snake cannot turn straight back into itself
+    if (move[0] !== -dir.x || move[1] !== -dir.y) nextDir = { x: move[0], y: move[1] };
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
