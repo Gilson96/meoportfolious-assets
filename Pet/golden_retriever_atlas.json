@@ -1,7 +1,7 @@
 {
     "frames": [
         {
-            "filename": "south",
+            "filename": "south_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -14,7 +14,7 @@
             }
         },
         {
-            "filename": "south-east",
+            "filename": "south-east_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -27,7 +27,7 @@
             }
         },
         {
-            "filename": "east",
+            "filename": "east_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -40,7 +40,7 @@
             }
         },
         {
-            "filename": "north-east",
+            "filename": "north-east_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -53,7 +53,7 @@
             }
         },
         {
-            "filename": "north",
+            "filename": "north_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -66,7 +66,7 @@
             }
         },
         {
-            "filename": "north-west",
+            "filename": "north-west_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -79,7 +79,7 @@
             }
         },
         {
-            "filename": "west",
+            "filename": "west_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
@@ -92,7 +92,7 @@
             }
         },
         {
-            "filename": "south-west",
+            "filename": "south-west_frame_000",
             "frame": {
                 "w": 92,
                 "h": 92,
