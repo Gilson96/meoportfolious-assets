@@ -2,6 +2,8 @@
 //   World/world.png + world_atlas.json        every frame the outside map uses, animations included:
 //                                             the fisherman (boat, line, bobber and man baked together)
 //                                             and the key prompts listed in Source/prompts.json
+//   World/ground.webp                         the map's ground tiles (Map/map.tmj) baked into one image
+//                                             (lossless WebP: ~17 KB where the PNG is 1.5 MB)
 //   Interiors/<shop>.png + <shop>_atlas.json  "room" (the room with its wall and floor decor baked in)
 //                                             plus the furniture drawn on top of the player
 // Layouts are read from World/layout.json and Interiors/layout.json. Re-run after changing a frame,
@@ -229,6 +231,29 @@ const promptMeta = {
   keys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
 }
 writeAtlas('World', 'world', worldPieces, 2048, { prompts: promptMeta, fisherman: { frames: ROD_TIPS.length, frameRate: 4 } })
+
+// ---- ground: Map/map.tmj's Base layer drawn once, so the game draws one image instead of every tile
+{
+  const map = readJson('Map/map.tmj')
+  const base = map.layers.find((layer) => layer.name === 'Base')
+  const tileset = map.tilesets.find((t) => t.name === 'concrete_grass')
+  const tiles = readPng('Tiles/concrete_grass.png')
+  const raw = Buffer.from(base.data, 'base64')
+  const size = map.tilewidth
+  const ground = blank(map.width * size, map.height * size)
+  for (let i = 0; i < map.width * map.height; i++) {
+    const index = (raw.readUInt32LE(i * 4) & 0x1fffffff) - tileset.firstgid
+    if (index < 0 || index >= tileset.tilecount) continue
+    PNG.bitblt(tiles, ground, (index % tileset.columns) * size, Math.floor(index / tileset.columns) * size, size, size, (i % map.width) * size, Math.floor(i / map.width) * size)
+  }
+  const canvas = createCanvas(ground.width, ground.height)
+  const ctx = canvas.getContext('2d')
+  const imageData = ctx.createImageData(ground.width, ground.height)
+  imageData.data.set(ground.data)
+  ctx.putImageData(imageData, 0, 0)
+  fs.writeFileSync(at('World/ground.webp'), await canvas.encode('webp', 100))
+  console.log(`World/ground.webp  ${ground.width}x${ground.height}`)
+}
 
 // ---- interiors
 const furniture = (name) => {
