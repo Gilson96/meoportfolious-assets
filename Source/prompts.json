@@ -1,0 +1,9 @@
+{
+  "read-board": { "key": "O", "label": "Read the board" },
+  "enter-house": { "key": "E", "label": "Enter house" },
+  "checkout": { "key": "O", "label": "Checkout" },
+  "play": { "key": "P", "label": "Play" },
+  "about": { "key": "O", "label": "Read about me" },
+  "leave-pet": { "key": "L", "label": "Leave pet at home" },
+  "call-pet": { "key": "L", "label": "Call pet back" }
+}

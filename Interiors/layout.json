@@ -12,8 +12,7 @@
     "interactions": [
       {
         "kind": "checkout",
-        "key": "O",
-        "label": "Checkout",
+        "hint": "checkout",
         "area": { "x": 428, "y": 100, "width": 48, "height": 76 },
         "prompt": { "x": 432, "y": 194 }
       }
@@ -55,8 +54,7 @@
     "interactions": [
       {
         "kind": "checkout",
-        "key": "O",
-        "label": "Checkout",
+        "hint": "checkout",
         "area": { "x": 428, "y": 100, "width": 48, "height": 76 },
         "prompt": { "x": 432, "y": 194 }
       }
@@ -101,24 +99,21 @@
       {
         "kind": "play",
         "game": "snake",
-        "key": "P",
-        "label": "Play",
+        "hint": "play",
         "area": { "x": 26, "y": 143, "width": 44, "height": 36 },
         "prompt": { "x": 48, "y": 196 }
       },
       {
         "kind": "play",
         "game": "tic-tac-toe",
-        "key": "P",
-        "label": "Play",
+        "hint": "play",
         "area": { "x": 82, "y": 150, "width": 46, "height": 36 },
         "prompt": { "x": 105, "y": 203 }
       },
       {
         "kind": "play",
         "game": "memory",
-        "key": "P",
-        "label": "Play",
+        "hint": "play",
         "area": { "x": 140, "y": 149, "width": 46, "height": 36 },
         "prompt": { "x": 163, "y": 202 }
       }
@@ -157,8 +152,7 @@
     "interactions": [
       {
         "kind": "about",
-        "key": "O",
-        "label": "Read about me",
+        "hint": "about",
         "area": { "x": 14, "y": 262, "width": 124, "height": 71 },
         "prompt": { "x": 96, "y": 250 }
       }

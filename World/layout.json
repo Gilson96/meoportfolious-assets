@@ -3,7 +3,7 @@
   "fisherman": { "x": 800, "y": 500 },
   "shops": {
     "my_house": {
-      "prompt": "Enter house",
+      "prompt": "enter-house",
       "door": { "x": 0, "y": 34.2, "radius": 18 },
       "wings": [
         { "x": -97, "y": -86.7, "width": 67.9, "height": 151.2 },

@@ -1,5 +1,7 @@
 // Builds the game's atlases from the pieces in Resources/ and Source/:
-//   World/world.png + world_atlas.json        every frame the outside map uses, animations included
+//   World/world.png + world_atlas.json        every frame the outside map uses, animations included:
+//                                             the fisherman (boat, line, bobber and man baked together)
+//                                             and the key prompts listed in Source/prompts.json
 //   Interiors/<shop>.png + <shop>_atlas.json  "room" (the room with its wall and floor decor baked in)
 //                                             plus the furniture drawn on top of the player
 // Layouts are read from World/layout.json and Interiors/layout.json. Re-run after changing a frame,
@@ -8,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
+import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const at = (...p) => path.join(root, ...p)
@@ -77,7 +80,7 @@ const glow = (size) => {
 }
 
 // shelf-packs pieces into one texture and writes the Phaser JSON hash atlas next to it
-const writeAtlas = (dir, name, pieces, maxWidth = 1024) => {
+const writeAtlas = (dir, name, pieces, maxWidth = 1024, extra = {}) => {
   const entries = Object.entries(pieces).sort(([, a], [, b]) => b.image.height - a.image.height)
   let x = PAD, y = PAD, shelf = 0, width = 0
   const placed = entries.map(([frameName, piece]) => {
@@ -98,8 +101,101 @@ const writeAtlas = (dir, name, pieces, maxWidth = 1024) => {
   }
   fs.mkdirSync(at(dir), { recursive: true })
   fs.writeFileSync(at(dir, `${name}.png`), PNG.sync.write(out, { colorType: 6 }))
-  fs.writeFileSync(at(dir, `${name}_atlas.json`), JSON.stringify({ frames, meta: { image: `${name}.png`, format: 'RGBA8888', size: { w: out.width, h: out.height }, scale: '1' } }))
+  fs.writeFileSync(at(dir, `${name}_atlas.json`), JSON.stringify({ ...extra, frames, meta: { image: `${name}.png`, format: 'RGBA8888', size: { w: out.width, h: out.height }, scale: '1' } }))
   console.log(`${dir}/${name}.png  ${out.width}x${out.height}  ${Object.keys(frames).length} frames`)
+}
+
+const fromCanvas = (canvas) => {
+  const png = blank(canvas.width, canvas.height)
+  png.data = Buffer.from(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data)
+  return png
+}
+
+// ---- fisherman: an old man fishing from a boat, every animation frame drawn in one piece
+// rod tip per frame in the man's 88x88 frame; the bobber bobs a pixel or two over the cycle
+const ROD_TIPS = [[15, 26], [15, 27], [15, 26], [12, 27], [12, 29], [12, 30], [12, 30], [13, 30], [15, 28]]
+const MAN = { x: -2, y: -18, size: 88 }
+const BOBBER = { x: -64, y: 12 }
+const fishermanPieces = async () => {
+  const boat = await loadImage(at('Source/animations/fisherman-boat.png'))
+  const man = await loadImage(at('Source/animations/fisherman.png'))
+  const origin = { x: 68, y: 64 }
+  const [w, h] = [118, 98]
+  return Object.fromEntries(ROD_TIPS.map(([tx, ty], i) => {
+    const canvas = createCanvas(w, h)
+    const ctx = canvas.getContext('2d')
+    ctx.translate(origin.x, origin.y)
+    ctx.drawImage(boat, -boat.width / 2, -boat.height / 2)
+    const bob = Math.round(0.75 - 0.75 * Math.cos((2 * Math.PI * i) / ROD_TIPS.length))
+    const bx = BOBBER.x, by = BOBBER.y + bob
+    // thin line from the rod tip to the bobber, with a little slack
+    const x1 = MAN.x + tx - MAN.size / 2, y1 = MAN.y + ty - MAN.size / 2
+    ctx.strokeStyle = 'rgba(242, 242, 242, 0.9)'
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.moveTo(x1, y1)
+    ctx.quadraticCurveTo((x1 + bx) / 2 - 2, (y1 + by) / 2 + 8, bx, by - 1)
+    ctx.stroke()
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath(); ctx.arc(bx, by, 2, 0, Math.PI * 2); ctx.fill()
+    ctx.fillStyle = '#d83a2e'
+    ctx.beginPath(); ctx.arc(bx, by - 1, 1.5, 0, Math.PI * 2); ctx.fill()
+    ctx.drawImage(man, i * MAN.size, 0, MAN.size, MAN.size, MAN.x - MAN.size / 2, MAN.y - MAN.size / 2, MAN.size, MAN.size)
+    return [`fisherman-${i}`, { image: fromCanvas(canvas), pivot: { x: origin.x / w, y: origin.y / h } }]
+  }))
+}
+
+// ---- key prompts: "[ O ] Read the board" pills whose keycap presses down and up. Drawn at
+// PROMPT_RES times their size (they hold text) and shown at 1 / PROMPT_RES in game.
+GlobalFonts.registerFromPath(at('Source/fonts/PixelifySans.woff2'), 'Pixelify Sans')
+const PROMPT_RES = 3
+const KEYCAP_PRESS = [0, 0.75, 1.5, 0.75]
+const PROMPT_DURATIONS = [460, 230, 460, 230]
+const roundRect = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
+const promptPieces = (prompts) => {
+  const H = 24, PAD_X = 8, CAP = 16
+  const pieces = {}
+  for (const [id, { key, label }] of Object.entries(prompts)) {
+    const measure = createCanvas(1, 1).getContext('2d')
+    measure.font = '600 11px "Pixelify Sans"'
+    const width = PAD_X + CAP + 6 + measure.measureText(label).width + PAD_X + 2
+    const left = -width / 2
+    const [cw, ch] = [Math.ceil((width + 2) * PROMPT_RES), Math.ceil((H + 8) * PROMPT_RES)]
+    const origin = { x: (1 - left) * PROMPT_RES, y: (H / 2 + 5) * PROMPT_RES }
+    KEYCAP_PRESS.forEach((press, i) => {
+      const canvas = createCanvas(cw, ch)
+      const ctx = canvas.getContext('2d')
+      ctx.translate(origin.x, origin.y)
+      ctx.scale(PROMPT_RES, PROMPT_RES)
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)'
+      roundRect(ctx, left, -H / 2 + 2, width, H, H / 2); ctx.fill()
+      ctx.fillStyle = 'rgba(43, 33, 24, 0.94)'
+      roundRect(ctx, left, -H / 2, width, H, H / 2); ctx.fill()
+      ctx.strokeStyle = '#e8b84a'
+      ctx.lineWidth = 1.5
+      ctx.stroke()
+      // little tail pointing at what the prompt is about
+      ctx.beginPath(); ctx.moveTo(-4, -H / 2 + 0.5); ctx.lineTo(4, -H / 2 + 0.5); ctx.lineTo(0, -H / 2 - 4); ctx.closePath(); ctx.fill()
+      ctx.beginPath(); ctx.moveTo(-4, -H / 2); ctx.lineTo(0, -H / 2 - 4); ctx.lineTo(4, -H / 2); ctx.stroke()
+
+      const capX = left + PAD_X + CAP / 2 + 1
+      ctx.fillStyle = '#9a6b1f'
+      roundRect(ctx, capX - CAP / 2, -CAP / 2 + 2 + press, CAP, CAP, 4); ctx.fill()
+      ctx.fillStyle = '#f3d98a'
+      roundRect(ctx, capX - CAP / 2, -CAP / 2 + press, CAP, CAP - 1, 4); ctx.fill()
+      ctx.textBaseline = 'middle'
+      ctx.textAlign = 'center'
+      ctx.fillStyle = '#3a2a14'
+      ctx.font = '700 11px "Pixelify Sans"'
+      ctx.fillText(key.toUpperCase(), capX, -1 + press)
+      ctx.textAlign = 'left'
+      ctx.fillStyle = '#f6efe0'
+      ctx.font = '600 11px "Pixelify Sans"'
+      ctx.fillText(label, capX + CAP / 2 + 6, 0)
+      pieces[`prompt-${id}-${i}`] = { image: fromCanvas(canvas), pivot: { x: origin.x / cw, y: origin.y / ch } }
+    })
+  }
+  return pieces
 }
 
 const library = {
@@ -112,12 +208,13 @@ const CENTER = { x: 0.5, y: 0.5 }
 
 // ---- world
 const world = readJson('World/layout.json')
+const prompts = readJson('Source/prompts.json')
 const ANIMATION_FILES = { 'lamp-post': 'lamp.png' }
 const worldPieces = {
   'info-badge': image('boards', 'info-badge.png', CENTER),
   'lamp-glow': { image: glow(64), pivot: CENTER },
-  'fisherman-boat': image('animations', 'fisherman-boat.png', CENTER),
-  ...stripPieces('fisherman', 'fisherman.png', 9, CENTER),
+  ...(await fishermanPieces()),
+  ...promptPieces(prompts),
 }
 for (const key of Object.keys(world.shops).filter((key) => world.shops[key].board))
   worldPieces[`board-${key}`] = image('boards', `${key}.png`, BOTTOM)
@@ -125,7 +222,13 @@ for (const [name, { frames }] of Object.entries(world.animations))
   Object.assign(worldPieces, stripPieces(name, ANIMATION_FILES[name] ?? `${name}.png`, frames, library[name].pivot))
 for (const { frame } of world.resources)
   if (!world.animations[frame]) worldPieces[frame] = library[frame]
-writeAtlas('World', 'world', worldPieces, 2048)
+// the game reads each prompt's key and its animation from here (texture.customData)
+const promptMeta = {
+  scale: 1 / PROMPT_RES,
+  durations: PROMPT_DURATIONS,
+  keys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
+}
+writeAtlas('World', 'world', worldPieces, 2048, { prompts: promptMeta, fisherman: { frames: ROD_TIPS.length, frameRate: 4 } })
 
 // ---- interiors
 const furniture = (name) => {
