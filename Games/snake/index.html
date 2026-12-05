@@ -10,22 +10,34 @@
   html, body { height: 100%; margin: 0; }
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
          background: #18171c; color: #f2d58a; font-family: 'Press Start 2P', monospace; font-size: 12px; user-select: none; }
-  canvas { width: min(92vw, 70vh); aspect-ratio: 1; background: #26232d; border: 4px solid #c48a55; image-rendering: pixelated; }
+  canvas { width: min(92vw, 70vh); aspect-ratio: 1; background: #2f6b2f; border: 4px solid #c48a55; image-rendering: pixelated; }
   .hud { display: flex; gap: 24px; }
   .hint { color: #a89868; font-size: 9px; text-align: center; line-height: 1.8; }
 </style>
 </head>
 <body>
 <div class="hud"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div>
-<canvas id="board" width="320" height="320"></canvas>
+<canvas id="board" width="640" height="640"></canvas>
 <div class="hint">ARROWS / WASD TO MOVE<br>ENTER TO START · ESC TO LEAVE</div>
 <script>
 (function () {
-  var SIZE = 20, CELL = 16, STEP_MS = 120;
+  var SIZE = 20, CELL = 32, STEP_MS = 120;
   var canvas = document.getElementById('board'), ctx = canvas.getContext('2d');
   var scoreEl = document.getElementById('score'), bestEl = document.getElementById('best');
   var best = Number(localStorage.getItem('snake-best') || 0);
   var snake, dir, nextDir, food, score, alive, timer;
+  ctx.imageSmoothingEnabled = false;
+
+  // sprites made with PixelLab
+  var IMAGES = {};
+  var pending = ['apple', 'snake-head', 'snake-body', 'grass-a', 'grass-b'].length;
+  ['apple', 'snake-head', 'snake-body', 'grass-a', 'grass-b'].forEach(function (name) {
+    var img = new Image();
+    img.onload = function () { if (--pending === 0) draw(); };
+    img.src = 'img/' + name + '.png';
+    IMAGES[name] = img;
+  });
+  var ANGLES = { '1,0': 0, '0,1': Math.PI / 2, '-1,0': Math.PI, '0,-1': -Math.PI / 2 };
   bestEl.textContent = best;
 
   function placeFood() {
@@ -67,20 +79,30 @@
   }
 
   function draw() {
-    ctx.fillStyle = '#26232d'; ctx.fillRect(0, 0, 320, 320);
+    if (pending > 0) return;
+    for (var y = 0; y < SIZE; y++) {
+      for (var x = 0; x < SIZE; x++) {
+        ctx.drawImage(IMAGES[(x + y) % 2 ? 'grass-a' : 'grass-b'], x * CELL, y * CELL, CELL, CELL);
+      }
+    }
     if (!snake) { return message('PRESS ENTER'); }
-    ctx.fillStyle = '#e05a47'; ctx.fillRect(food.x * CELL + 2, food.y * CELL + 2, CELL - 4, CELL - 4);
-    snake.forEach(function (part, i) {
-      ctx.fillStyle = i === 0 ? '#9be56b' : '#5fb84a';
-      ctx.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2);
-    });
+    ctx.drawImage(IMAGES.apple, food.x * CELL, food.y * CELL, CELL, CELL);
+    for (var i = snake.length - 1; i >= 1; i--) {
+      ctx.drawImage(IMAGES['snake-body'], snake[i].x * CELL, snake[i].y * CELL, CELL, CELL);
+    }
+    var head = snake[0];
+    ctx.save();
+    ctx.translate(head.x * CELL + CELL / 2, head.y * CELL + CELL / 2);
+    ctx.rotate(ANGLES[dir.x + ',' + dir.y] || 0);
+    ctx.drawImage(IMAGES['snake-head'], -CELL / 2, -CELL / 2, CELL, CELL);
+    ctx.restore();
     if (!alive) message('GAME OVER');
   }
 
   function message(text) {
-    ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 130, 320, 60);
-    ctx.fillStyle = '#f2d58a'; ctx.font = '14px "Press Start 2P", monospace'; ctx.textAlign = 'center';
-    ctx.fillText(text, 160, 166);
+    ctx.fillStyle = 'rgba(24, 23, 28, 0.78)'; ctx.fillRect(0, 260, 640, 120);
+    ctx.fillStyle = '#f2d58a'; ctx.font = '28px "Press Start 2P", monospace'; ctx.textAlign = 'center';
+    ctx.fillText(text, 320, 332);
   }
 
   var KEYS = {
