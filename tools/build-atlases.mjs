@@ -67,19 +67,24 @@ const stripPieces = (name, file, count, pivot) => {
     [`${name}-${i}`, { image: crop(png, i * w, 0, w, png.height), pivot }]))
 }
 
-const glow = (size) => {
-  // the lamps' warm halo, drawn additively in game
-  const png = blank(size, size)
-  const stops = [[0, [255, 214, 120, 1]], [0.4, [255, 170, 60, 0.45]], [1, [255, 140, 40, 0]]]
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const t = Math.min(1, Math.hypot(x + 0.5 - size / 2, y + 0.5 - size / 2) / (size / 2))
-    const i = t <= 0.4 ? 0 : 1
-    const [t0, c0] = stops[i], [t1, c1] = stops[i + 1]
-    const k = (t - t0) / (t1 - t0)
-    const c = c0.map((v, j) => v + (c1[j] - v) * k)
-    png.data.set([c[0], c[1], c[2], c[3] * 255].map(Math.round), (y * size + x) * 4)
-  }
-  return png
+// the lamps' warm halo (drawn additively in game), pulsing: lamp-glow-0..11, one breath per loop
+const glowPieces = (count = 12, size = 64) => {
+  const canvasSize = Math.ceil(size * 1.2)
+  return Object.fromEntries(Array.from({ length: count }, (_, i) => {
+    const t = (1 - Math.cos((2 * Math.PI * i) / count)) / 2
+    const radius = (size / 2) * (0.95 + 0.2 * t)
+    const canvas = createCanvas(canvasSize, canvasSize)
+    const ctx = canvas.getContext('2d')
+    const c = canvasSize / 2
+    const gradient = ctx.createRadialGradient(c, c, 0, c, c, radius)
+    gradient.addColorStop(0, 'rgba(255, 214, 120, 1)')
+    gradient.addColorStop(0.4, 'rgba(255, 170, 60, 0.45)')
+    gradient.addColorStop(1, 'rgba(255, 140, 40, 0)')
+    ctx.globalAlpha = 0.15 + 0.2 * t
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, canvasSize, canvasSize)
+    return [`lamp-glow-${i}`, { image: fromCanvas(canvas), pivot: CENTER }]
+  }))
 }
 
 // shelf-packs pieces into one texture and writes the Phaser JSON hash atlas next to it
@@ -228,7 +233,7 @@ const prompts = readJson('Source/prompts.json')
 const ANIMATION_FILES = { 'lamp-post': 'lamp.png' }
 const worldPieces = {
   'info-badge': image('boards', 'info-badge.png', CENTER),
-  'lamp-glow': { image: glow(64), pivot: CENTER },
+  ...glowPieces(),
   ...(await fishermanPieces()),
   ...promptPieces(prompts),
 }
@@ -239,15 +244,25 @@ for (const [name, { frames }] of Object.entries(world.animations))
   if (!worldPieces[`${name}-0`]) Object.assign(worldPieces, stripPieces(name, ANIMATION_FILES[name] ?? `${name}.png`, frames, library[name].pivot))
 for (const { frame } of world.resources)
   if (!world.animations[frame]) worldPieces[frame] = library[frame]
-// the game reads each prompt's key and its animation from here (texture.customData)
+// Every animation, in Phaser's format: the game creates them all with anims.fromJSON().
+// A resource that doesn't loop plays, then waits the middle of its rest range before playing again.
+const frameList = (name, indexes) => indexes.map((i) => ({ key: 'world', frame: `${name}-${i}` }))
+const range = (n) => [...Array(n).keys()]
+const anims = [
+  ...Object.entries(world.animations).map(([key, { frames, frameRate, loop, rest = [0, 0] }]) => ({
+    key, frames: frameList(key, range(frames)), frameRate, repeat: -1, repeatDelay: loop ? 0 : Math.round((rest[0] + rest[1]) / 2),
+  })),
+  ...Object.keys(prompts).flatMap((id) => [
+    { key: `prompt-${id}`, frames: frameList(`prompt-${id}`, PROMPT_SEQUENCE), frameRate: PROMPT_FRAME_RATE, repeat: -1 },
+    { key: `prompt-${id}-in`, frames: frameList(`prompt-${id}-in`, range(POP_IN.length)), frameRate: POP_IN_FRAME_RATE, repeat: 0 },
+  ]),
+]
+// the game also reads each prompt's key and its display scale from here (texture.customData)
 const promptMeta = {
   scale: 1 / PROMPT_RES,
-  sequence: PROMPT_SEQUENCE,
-  frameRate: PROMPT_FRAME_RATE,
-  popIn: { frames: POP_IN.length, frameRate: POP_IN_FRAME_RATE },
   keys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
 }
-writeAtlas('World', 'world', worldPieces, 2048, { prompts: promptMeta })
+writeAtlas('World', 'world', worldPieces, 2048, { anims: { anims }, prompts: promptMeta })
 
 // ---- ground: Map/map.tmj's Base layer drawn once, so the game draws one image instead of every tile
 {
