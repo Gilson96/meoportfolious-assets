@@ -2,7 +2,8 @@
 //   World/world.png + world_atlas.json        every frame the outside map uses, animations included:
 //                                             the fisherman (boat, line, bobber and man baked together,
 //                                             rocking on the water)
-//                                             and the key prompts listed in Source/prompts.json
+//                                             the key prompts listed in Source/prompts.json and the
+//                                             speech balloons in Source/speech.json
 //   World/ground.webp                         the map's ground tiles (Map/map.tmj) baked into one image
 //                                             (lossless WebP: ~17 KB where the PNG is 1.5 MB)
 //   Interiors/<shop>.png + <shop>_atlas.json  "room" (the room with its wall and floor decor baked in)
@@ -219,6 +220,47 @@ const promptPieces = (prompts) => {
   return pieces
 }
 
+// ---- speech balloons: comic-style balloons with their whole text, speech-<id>. Drawn at PROMPT_RES
+// like the prompts; the pivot is the tail's tip, so a balloon is placed right over its speaker.
+const speechPieces = (speech) => {
+  const PAD_X = 16, PAD_Y = 12, TAIL = 10, MAX_WIDTH = 280, LINE = 24, FONT = '16px "Pixelify Sans"'
+  const measure = createCanvas(1, 1).getContext('2d')
+  measure.font = FONT
+  return Object.fromEntries(Object.entries(speech).map(([id, text]) => {
+    // greedy word wrap at MAX_WIDTH
+    const lines = text.split(' ').reduce((acc, word) => {
+      const last = acc[acc.length - 1]
+      if (last && measure.measureText(`${last} ${word}`).width <= MAX_WIDTH) acc[acc.length - 1] = `${last} ${word}`
+      else acc.push(word)
+      return acc
+    }, [])
+    const width = Math.ceil(Math.max(...lines.map((line) => measure.measureText(line).width))) + PAD_X * 2
+    const height = lines.length * LINE + PAD_Y * 2
+    const [cw, ch] = [(width + 8) * PROMPT_RES, (height + TAIL + 6) * PROMPT_RES]
+    const tip = { x: cw / 2, y: (height + TAIL + 2) * PROMPT_RES }
+    const canvas = createCanvas(cw, ch)
+    const ctx = canvas.getContext('2d')
+    ctx.translate(tip.x, tip.y)
+    ctx.scale(PROMPT_RES, PROMPT_RES)
+    const top = -height - TAIL
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)'
+    roundRect(ctx, -width / 2 + 3, top + 3, width, height, 8); ctx.fill()
+    ctx.fillStyle = '#fff6dc'
+    ctx.strokeStyle = '#2b2118'
+    ctx.lineWidth = 2
+    roundRect(ctx, -width / 2, top, width, height, 8); ctx.fill(); ctx.stroke()
+    // tail, with the balloon's fill painted over where it meets the box
+    ctx.beginPath(); ctx.moveTo(-TAIL, -TAIL - 1); ctx.lineTo(TAIL, -TAIL - 1); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill()
+    ctx.beginPath(); ctx.moveTo(-TAIL, -TAIL); ctx.lineTo(0, 0); ctx.lineTo(TAIL, -TAIL); ctx.stroke()
+    ctx.fillRect(-TAIL + 1, -TAIL - 3, TAIL * 2 - 2, 4)
+    ctx.fillStyle = '#2b2118'
+    ctx.font = FONT
+    ctx.textBaseline = 'middle'
+    lines.forEach((line, i) => ctx.fillText(line, -width / 2 + PAD_X, top + PAD_Y + LINE * i + LINE / 2))
+    return [`speech-${id}`, { image: fromCanvas(canvas), pivot: { x: tip.x / cw, y: tip.y / ch } }]
+  }))
+}
+
 const library = {
   ...atlasPieces('Resources/resources_packed.png', 'Resources/resources_atlas.json'),
   ...atlasPieces('Source/resources_local.png', 'Source/resources_local_atlas.json'),
@@ -236,6 +278,7 @@ const worldPieces = {
   ...glowPieces(),
   ...(await fishermanPieces()),
   ...promptPieces(prompts),
+  ...speechPieces(readJson('Source/speech.json')),
 }
 for (const key of Object.keys(world.shops).filter((key) => world.shops[key].board))
   worldPieces[`board-${key}`] = image('boards', `${key}.png`, BOTTOM)
@@ -257,12 +300,12 @@ const anims = [
     { key: `prompt-${id}-in`, frames: frameList(`prompt-${id}-in`, range(POP_IN.length)), frameRate: POP_IN_FRAME_RATE, repeat: 0 },
   ]),
 ]
-// the game also reads each prompt's key and its display scale from here (texture.customData)
-const promptMeta = {
+// the game also reads the scale its prompts and balloons are shown at, and each prompt's key
+const ui = {
   scale: 1 / PROMPT_RES,
-  keys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
+  promptKeys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
 }
-writeAtlas('World', 'world', worldPieces, 2048, { anims: { anims }, prompts: promptMeta })
+writeAtlas('World', 'world', worldPieces, 2048, { anims: { anims }, ui })
 
 // ---- ground: Map/map.tmj's Base layer drawn once, so the game draws one image instead of every tile
 {
