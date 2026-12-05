@@ -11,9 +11,14 @@
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
          background: #18171c; color: #f2d58a; font-family: 'Press Start 2P', monospace; font-size: 12px; user-select: none; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(84vw, 62vh); aspect-ratio: 1; }
-  .card { background: #c48a55; border: 4px solid #2b1a10; color: transparent; font: inherit; font-size: min(9vw, 7vh); cursor: pointer; }
-  .card.open { background: #26232d; border-color: #c48a55; color: #f2d58a; }
-  .card.done { background: #3b5a2c; border-color: #6fa24f; color: #f2d58a; cursor: default; }
+  .card { position: relative; padding: 0; background: #2b1a10; border: 3px solid #2b1a10; border-radius: 8px; cursor: pointer; overflow: hidden; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: block; pointer-events: none; }
+  .card .face { display: none; padding: 14%; background: #fff4d6; }
+  .card.open .face, .card.done .face { display: block; }
+  .card.open .back, .card.done .back { display: none; }
+  .card.open { border-color: #c48a55; }
+  .card.done { border-color: #6fa24f; background: #3b5a2c; cursor: default; }
+  .card.done .face { background: #d7edc0; }
   .hud { display: flex; gap: 24px; }
   button.again { font: inherit; font-size: 10px; padding: 8px 12px; background: #c48a55; color: #2b1a10; border: 3px solid #2b1a10; cursor: pointer; }
   .hint { color: #a89868; font-size: 9px; text-align: center; line-height: 1.8; }
@@ -26,7 +31,7 @@
 <div class="hint">MATCH ALL THE PAIRS · ESC TO LEAVE</div>
 <script>
 (function () {
-  var SYMBOLS = ['★', '♥', '♦', '♣', '☀', '☂', '♪', '✿'];
+  var SYMBOLS = ['star', 'heart', 'gem', 'clover', 'sun', 'umbrella', 'note', 'flower'];
   var gridEl = document.getElementById('grid'), movesEl = document.getElementById('moves'), bestEl = document.getElementById('best'), againEl = document.getElementById('again');
   var best = Number(localStorage.getItem('memory-best') || 0);
   if (best) bestEl.textContent = best;
@@ -44,7 +49,8 @@
     gridEl.textContent = ''; cards = [];
     values.forEach(function (value) {
       var button = document.createElement('button');
-      button.className = 'card'; button.textContent = value; button.dataset.value = value;
+      button.className = 'card'; button.dataset.value = value;
+      button.innerHTML = '<img class="back" src="img/card-back.png" alt=""><img class="face" src="img/icon-' + value + '.png" alt="' + value + '">';
       button.addEventListener('click', function () { flip(button); });
       gridEl.appendChild(button); cards.push(button);
     });
