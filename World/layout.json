@@ -1,6 +1,5 @@
 {
   "spawn": { "x": 480, "y": 300 },
-  "fisherman": { "x": 800, "y": 500 },
   "shops": {
     "my_house": {
       "prompt": "enter-house",
@@ -47,6 +46,11 @@
       "frameRate": 5,
       "rest": [1500, 5000],
       "glow": true
+    },
+    "fisherman": {
+      "frames": 9,
+      "frameRate": 4,
+      "loop": true
     }
   },
   "resources": [
@@ -451,6 +455,7 @@
     { "frame": "rocks-small", "x": 700, "y": 450, "radius": 6 },
     { "frame": "rocks-medium", "x": 684, "y": 624, "radius": 10 },
     { "frame": "rocks-small", "x": 885, "y": 380, "radius": 6 },
-    { "frame": "rocks-small", "x": 910, "y": 380, "radius": 6 }
+    { "frame": "rocks-small", "x": 910, "y": 380, "radius": 6 },
+    { "frame": "fisherman", "x": 800, "y": 500 }
   ]
 }

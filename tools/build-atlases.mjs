@@ -1,6 +1,7 @@
 // Builds the game's atlases from the pieces in Resources/ and Source/:
 //   World/world.png + world_atlas.json        every frame the outside map uses, animations included:
-//                                             the fisherman (boat, line, bobber and man baked together)
+//                                             the fisherman (boat, line, bobber and man baked together,
+//                                             rocking on the water)
 //                                             and the key prompts listed in Source/prompts.json
 //   World/ground.webp                         the map's ground tiles (Map/map.tmj) baked into one image
 //                                             (lossless WebP: ~17 KB where the PNG is 1.5 MB)
@@ -122,13 +123,15 @@ const fishermanPieces = async () => {
   const boat = await loadImage(at('Source/animations/fisherman-boat.png'))
   const man = await loadImage(at('Source/animations/fisherman.png'))
   const origin = { x: 68, y: 64 }
-  const [w, h] = [118, 98]
+  const [w, h] = [118, 100]
   return Object.fromEntries(ROD_TIPS.map(([tx, ty], i) => {
     const canvas = createCanvas(w, h)
     const ctx = canvas.getContext('2d')
-    ctx.translate(origin.x, origin.y)
+    const wave = (amount) => Math.round(amount - amount * Math.cos((2 * Math.PI * i) / ROD_TIPS.length))
+    // the whole boat rides the water up to 2px down and back over one loop
+    ctx.translate(origin.x, origin.y + wave(1))
     ctx.drawImage(boat, -boat.width / 2, -boat.height / 2)
-    const bob = Math.round(0.75 - 0.75 * Math.cos((2 * Math.PI * i) / ROD_TIPS.length))
+    const bob = wave(0.75)
     const bx = BOBBER.x, by = BOBBER.y + bob
     // thin line from the rod tip to the bobber, with a little slack
     const x1 = MAN.x + tx - MAN.size / 2, y1 = MAN.y + ty - MAN.size / 2
@@ -152,7 +155,9 @@ const fishermanPieces = async () => {
 GlobalFonts.registerFromPath(at('Source/fonts/PixelifySans.woff2'), 'Pixelify Sans')
 const PROMPT_RES = 3
 const KEYCAP_PRESS = [0, 0.75, 1.5, 0.75]
-const PROMPT_DURATIONS = [460, 230, 460, 230]
+// the keycap rests up, presses down, holds, comes back: frame indexes played at PROMPT_FRAME_RATE
+const PROMPT_SEQUENCE = [0, 0, 1, 2, 2, 3]
+const PROMPT_FRAME_RATE = 4.35
 const roundRect = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
 const promptPieces = (prompts) => {
   const H = 24, PAD_X = 8, CAP = 16
@@ -220,17 +225,19 @@ const worldPieces = {
 }
 for (const key of Object.keys(world.shops).filter((key) => world.shops[key].board))
   worldPieces[`board-${key}`] = image('boards', `${key}.png`, BOTTOM)
+// animations not drawn above come from a horizontal strip in Source/animations
 for (const [name, { frames }] of Object.entries(world.animations))
-  Object.assign(worldPieces, stripPieces(name, ANIMATION_FILES[name] ?? `${name}.png`, frames, library[name].pivot))
+  if (!worldPieces[`${name}-0`]) Object.assign(worldPieces, stripPieces(name, ANIMATION_FILES[name] ?? `${name}.png`, frames, library[name].pivot))
 for (const { frame } of world.resources)
   if (!world.animations[frame]) worldPieces[frame] = library[frame]
 // the game reads each prompt's key and its animation from here (texture.customData)
 const promptMeta = {
   scale: 1 / PROMPT_RES,
-  durations: PROMPT_DURATIONS,
+  sequence: PROMPT_SEQUENCE,
+  frameRate: PROMPT_FRAME_RATE,
   keys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
 }
-writeAtlas('World', 'world', worldPieces, 2048, { prompts: promptMeta, fisherman: { frames: ROD_TIPS.length, frameRate: 4 } })
+writeAtlas('World', 'world', worldPieces, 2048, { prompts: promptMeta })
 
 // ---- ground: Map/map.tmj's Base layer drawn once, so the game draws one image instead of every tile
 {
