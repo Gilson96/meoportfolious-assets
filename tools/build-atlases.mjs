@@ -150,30 +150,37 @@ const fishermanPieces = async () => {
   }))
 }
 
-// ---- key prompts: "[ O ] Read the board" pills whose keycap presses down and up. Drawn at
-// PROMPT_RES times their size (they hold text) and shown at 1 / PROMPT_RES in game.
+// ---- key prompts: "[ O ] Read the board" pills whose keycap presses down and up, plus a pop-in
+// (prompt-<id>-in-0..1, scaling up and fading in) that chains into that loop. Drawn at PROMPT_RES
+// times their size (they hold text) and shown at 1 / PROMPT_RES in game. The pivot is 12px above
+// the pill, just under the tail's tip: a prompt is placed right under what it points at.
 GlobalFonts.registerFromPath(at('Source/fonts/PixelifySans.woff2'), 'Pixelify Sans')
 const PROMPT_RES = 3
 const KEYCAP_PRESS = [0, 0.75, 1.5, 0.75]
 // the keycap rests up, presses down, holds, comes back: frame indexes played at PROMPT_FRAME_RATE
 const PROMPT_SEQUENCE = [0, 0, 1, 2, 2, 3]
 const PROMPT_FRAME_RATE = 4.35
+const POP_IN = [{ scale: 0.8, alpha: 0.35 }, { scale: 1.08, alpha: 0.85 }]
+const POP_IN_FRAME_RATE = 12
 const roundRect = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
 const promptPieces = (prompts) => {
-  const H = 24, PAD_X = 8, CAP = 16
+  const H = 24, PAD_X = 8, CAP = 16, MARGIN = 4, ABOVE = 12
   const pieces = {}
   for (const [id, { key, label }] of Object.entries(prompts)) {
     const measure = createCanvas(1, 1).getContext('2d')
     measure.font = '600 11px "Pixelify Sans"'
     const width = PAD_X + CAP + 6 + measure.measureText(label).width + PAD_X + 2
     const left = -width / 2
-    const [cw, ch] = [Math.ceil((width + 2) * PROMPT_RES), Math.ceil((H + 8) * PROMPT_RES)]
-    const origin = { x: (1 - left) * PROMPT_RES, y: (H / 2 + 5) * PROMPT_RES }
-    KEYCAP_PRESS.forEach((press, i) => {
+    const [cw, ch] = [Math.ceil((width + 2 * MARGIN) * PROMPT_RES), Math.ceil((H + 6 + 2 * MARGIN) * PROMPT_RES)]
+    // the pill's centre in the canvas
+    const center = { x: cw / 2, y: (H / 2 + 4 + MARGIN) * PROMPT_RES }
+    const pivot = { x: 0.5, y: (center.y - ABOVE * PROMPT_RES) / ch }
+    const draw = (name, { press = 0, scale = 1, alpha = 1 }) => {
       const canvas = createCanvas(cw, ch)
       const ctx = canvas.getContext('2d')
-      ctx.translate(origin.x, origin.y)
-      ctx.scale(PROMPT_RES, PROMPT_RES)
+      ctx.translate(center.x, center.y)
+      ctx.scale(PROMPT_RES * scale, PROMPT_RES * scale)
+      ctx.globalAlpha = alpha
       ctx.fillStyle = 'rgba(0, 0, 0, 0.25)'
       roundRect(ctx, left, -H / 2 + 2, width, H, H / 2); ctx.fill()
       ctx.fillStyle = 'rgba(43, 33, 24, 0.94)'
@@ -199,8 +206,10 @@ const promptPieces = (prompts) => {
       ctx.fillStyle = '#f6efe0'
       ctx.font = '600 11px "Pixelify Sans"'
       ctx.fillText(label, capX + CAP / 2 + 6, 0)
-      pieces[`prompt-${id}-${i}`] = { image: fromCanvas(canvas), pivot: { x: origin.x / cw, y: origin.y / ch } }
-    })
+      pieces[name] = { image: fromCanvas(canvas), pivot }
+    }
+    KEYCAP_PRESS.forEach((press, i) => draw(`prompt-${id}-${i}`, { press }))
+    POP_IN.forEach((pop, i) => draw(`prompt-${id}-in-${i}`, pop))
   }
   return pieces
 }
@@ -235,6 +244,7 @@ const promptMeta = {
   scale: 1 / PROMPT_RES,
   sequence: PROMPT_SEQUENCE,
   frameRate: PROMPT_FRAME_RATE,
+  popIn: { frames: POP_IN.length, frameRate: POP_IN_FRAME_RATE },
   keys: Object.fromEntries(Object.entries(prompts).map(([id, { key }]) => [id, key])),
 }
 writeAtlas('World', 'world', worldPieces, 2048, { prompts: promptMeta })
