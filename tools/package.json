@@ -1,0 +1,7 @@
+{
+  "name": "meoportfolious-assets-tools",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build-atlases.mjs" },
+  "dependencies": { "pngjs": "^7.0.0" }
+}

@@ -1,0 +1,456 @@
+{
+  "spawn": { "x": 480, "y": 300 },
+  "fisherman": { "x": 800, "y": 500 },
+  "shops": {
+    "my_house": {
+      "prompt": "Enter house",
+      "door": { "x": 0, "y": 34.2, "radius": 18 },
+      "wings": [
+        { "x": -97, "y": -86.7, "width": 67.9, "height": 151.2 },
+        { "x": 29.1, "y": -86.7, "width": 67.9, "height": 151.2 }
+      ]
+    },
+    "clothes_shop": {
+      "board": { "x": -36.7, "y": 71.3, "reach": 60 }
+    },
+    "arcade_shop": {
+      "board": { "x": -48.7, "y": 71.4, "reach": 60 }
+    },
+    "pet_shop": {
+      "offsetY": 7,
+      "board": { "x": -59.8, "y": 72.8, "reach": 110 }
+    }
+  },
+  "animations": {
+    "flower-bush": {
+      "frames": 16,
+      "frameRate": 6,
+      "rest": [2500, 9000]
+    },
+    "tree": {
+      "frames": 8,
+      "frameRate": 5,
+      "rest": [3000, 8000]
+    },
+    "fountain": {
+      "frames": 24,
+      "frameRate": 8,
+      "rest": [500, 1500]
+    },
+    "lake": {
+      "frames": 8,
+      "frameRate": 5,
+      "rest": [2000, 5000]
+    },
+    "lamp-post": {
+      "frames": 8,
+      "frameRate": 5,
+      "rest": [1500, 5000],
+      "glow": true
+    }
+  },
+  "resources": [
+    { "frame": "tree", "x": 120, "y": 100, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 220, "y": 550, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 220, "y": 100, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 240, "y": 400, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 700, "y": 220, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 730, "y": 420, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 730, "y": 600, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 940, "y": 280, "radius": 10, "colliderOffsetY": 8 },
+    { "frame": "tree", "x": 940, "y": 380, "radius": 10, "colliderOffsetY": 8 },
+    {
+      "frame": "fence-south",
+      "x": 40,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 40,
+      "y": 310,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 101,
+      "y": 310,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 40,
+      "y": 485,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 90,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 117,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 144,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 171,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 198,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 225,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 70,
+      "y": 252,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 90,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 117,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 144,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 171,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 198,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 225,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 270,
+      "y": 252,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 180,
+      "y": 485,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 241,
+      "y": 485,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 301,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 362,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 423,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-north",
+      "x": 106,
+      "y": 60,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-north",
+      "x": 167,
+      "y": 60,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-north",
+      "x": 228,
+      "y": 60,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 680,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 741,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-south",
+      "x": 802,
+      "y": 252,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-north",
+      "x": 711,
+      "y": 380,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-north",
+      "x": 772,
+      "y": 380,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-north",
+      "x": 833,
+      "y": 380,
+      "collider": { "width": 61, "height": 10 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 407,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 434,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 461,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 488,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 515,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 542,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 569,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    {
+      "frame": "fence-west",
+      "x": 680,
+      "y": 596,
+      "collider": { "width": 10, "height": 27 },
+      "colliderOffsetY": 10
+    },
+    { "frame": "flower-bush", "x": 18, "y": 332, "ground": true },
+    { "frame": "flower-bush", "x": 52, "y": 332, "ground": true },
+    { "frame": "flower-bush", "x": 86, "y": 332, "ground": true },
+    { "frame": "flower-bush", "x": 120, "y": 332, "ground": true },
+    { "frame": "flower-bush", "x": 154, "y": 332, "ground": true },
+    { "frame": "flower-bush", "x": 188, "y": 332, "ground": true },
+    { "frame": "flower-bush", "x": 35, "y": 354, "ground": true },
+    { "frame": "flower-bush", "x": 69, "y": 354, "ground": true },
+    { "frame": "flower-bush", "x": 103, "y": 354, "ground": true },
+    { "frame": "flower-bush", "x": 137, "y": 354, "ground": true },
+    { "frame": "flower-bush", "x": 171, "y": 354, "ground": true },
+    { "frame": "flower-bush", "x": 18, "y": 376, "ground": true },
+    { "frame": "flower-bush", "x": 52, "y": 376, "ground": true },
+    { "frame": "flower-bush", "x": 86, "y": 376, "ground": true },
+    { "frame": "flower-bush", "x": 120, "y": 376, "ground": true },
+    { "frame": "flower-bush", "x": 154, "y": 376, "ground": true },
+    { "frame": "flower-bush", "x": 188, "y": 376, "ground": true },
+    { "frame": "flower-bush", "x": 35, "y": 398, "ground": true },
+    { "frame": "flower-bush", "x": 69, "y": 398, "ground": true },
+    { "frame": "flower-bush", "x": 103, "y": 398, "ground": true },
+    { "frame": "flower-bush", "x": 137, "y": 398, "ground": true },
+    { "frame": "flower-bush", "x": 171, "y": 398, "ground": true },
+    { "frame": "flower-bush", "x": 18, "y": 420, "ground": true },
+    { "frame": "flower-bush", "x": 52, "y": 420, "ground": true },
+    { "frame": "flower-bush", "x": 86, "y": 420, "ground": true },
+    { "frame": "flower-bush", "x": 120, "y": 420, "ground": true },
+    { "frame": "flower-bush", "x": 154, "y": 420, "ground": true },
+    { "frame": "flower-bush", "x": 188, "y": 420, "ground": true },
+    { "frame": "flower-bush", "x": 35, "y": 442, "ground": true },
+    { "frame": "flower-bush", "x": 69, "y": 442, "ground": true },
+    { "frame": "flower-bush", "x": 103, "y": 442, "ground": true },
+    { "frame": "flower-bush", "x": 137, "y": 442, "ground": true },
+    { "frame": "flower-bush", "x": 171, "y": 442, "ground": true },
+    { "frame": "flower-bush", "x": 80, "y": 100, "ground": true },
+    { "frame": "flower-bush", "x": 97, "y": 122, "ground": true },
+    { "frame": "flower-bush", "x": 80, "y": 144, "ground": true },
+    { "frame": "flower-bush", "x": 97, "y": 166, "ground": true },
+    { "frame": "flower-bush", "x": 80, "y": 188, "ground": true },
+    { "frame": "flower-bush", "x": 97, "y": 210, "ground": true },
+    { "frame": "flower-bush", "x": 80, "y": 232, "ground": true },
+    { "frame": "flower-bush", "x": 97, "y": 254, "ground": true },
+    { "frame": "flower-bush", "x": 300, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 334, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 368, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 402, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 436, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 317, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 351, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 385, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 419, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 300, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 334, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 368, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 402, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 436, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 317, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 351, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 385, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 419, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 300, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 334, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 368, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 402, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 436, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 680, "y": 270, "ground": true },
+    { "frame": "flower-bush", "x": 714, "y": 270, "ground": true },
+    { "frame": "flower-bush", "x": 748, "y": 270, "ground": true },
+    { "frame": "flower-bush", "x": 697, "y": 292, "ground": true },
+    { "frame": "flower-bush", "x": 731, "y": 292, "ground": true },
+    { "frame": "flower-bush", "x": 750, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 784, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 818, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 852, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 886, "y": 120, "ground": true },
+    { "frame": "flower-bush", "x": 767, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 801, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 835, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 869, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 903, "y": 142, "ground": true },
+    { "frame": "flower-bush", "x": 750, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 784, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 818, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 852, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 886, "y": 164, "ground": true },
+    { "frame": "flower-bush", "x": 767, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 801, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 835, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 869, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 903, "y": 186, "ground": true },
+    { "frame": "flower-bush", "x": 750, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 784, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 818, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 852, "y": 208, "ground": true },
+    { "frame": "flower-bush", "x": 886, "y": 208, "ground": true },
+    { "frame": "fountain", "x": 480, "y": 432, "collider": { "width": 104, "height": 74 } },
+    { "frame": "lamp-post", "x": 412, "y": 386, "radius": 6, "colliderOffsetY": 8 },
+    { "frame": "lamp-post", "x": 548, "y": 386, "radius": 6, "colliderOffsetY": 8 },
+    { "frame": "lamp-post", "x": 290, "y": 360, "radius": 6, "colliderOffsetY": 8 },
+    { "frame": "lamp-post", "x": 290, "y": 480, "radius": 6, "colliderOffsetY": 8 },
+    {
+      "frame": "bench",
+      "x": 235,
+      "y": 460,
+      "collider": { "width": 29, "height": 58 },
+      "colliderOffsetY": 25
+    },
+    { "frame": "lake", "x": 840, "y": 500, "collider": { "width": 250, "height": 100 } },
+    { "frame": "rocks-small", "x": 700, "y": 410, "radius": 6 },
+    { "frame": "rocks-small", "x": 700, "y": 430, "radius": 6 },
+    { "frame": "rocks-small", "x": 700, "y": 450, "radius": 6 },
+    { "frame": "rocks-medium", "x": 684, "y": 624, "radius": 10 },
+    { "frame": "rocks-small", "x": 885, "y": 380, "radius": 6 },
+    { "frame": "rocks-small", "x": 910, "y": 380, "radius": 6 }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "clothes_shop": {
+    "spawn": { "x": 256, "y": 300 },
+    "exit": { "x": 214, "y": 362, "width": 84, "height": 22 },
+    "walls": [
+      { "x": 0, "y": 0, "width": 512, "height": 100 },
+      { "x": 0, "y": 0, "width": 14, "height": 384 },
+      { "x": 498, "y": 0, "width": 14, "height": 384 },
+      { "x": 0, "y": 333, "width": 212, "height": 51 },
+      { "x": 300, "y": 333, "width": 212, "height": 51 }
+    ],
+    "interactions": [
+      {
+        "kind": "checkout",
+        "key": "O",
+        "label": "Checkout",
+        "area": { "x": 428, "y": 100, "width": 48, "height": 76 },
+        "prompt": { "x": 432, "y": 194 }
+      }
+    ],
+    "furniture": [
+      { "frame": "clothes-shop-shelf-front", "x": 380, "y": 156, "collider": { "width": 70, "height": 40 } },
+      { "frame": "clothes-shop-plant", "x": 118, "y": 116, "collider": { "width": 20, "height": 10 } },
+      { "frame": "clothes-shop-counter", "x": 256, "y": 150, "collider": { "width": 88, "height": 40 } },
+      { "frame": "clothes-shop-shoe-shelf-front", "x": 62, "y": 148, "collider": { "width": 68, "height": 40 } },
+      { "frame": "pet-shop-kiosk", "x": 452, "y": 151, "collider": { "width": 40, "height": 46 } },
+      { "frame": "clothes-shop-rack-l", "x": 188, "y": 245, "collider": { "width": 80, "height": 24 } },
+      { "frame": "clothes-shop-table-c", "x": 256, "y": 236, "collider": { "width": 40, "height": 18 } },
+      { "frame": "clothes-shop-rack-r", "x": 324, "y": 245, "collider": { "width": 82, "height": 24 } },
+      { "frame": "clothes-shop-plant-b", "x": 480, "y": 236, "collider": { "width": 20, "height": 10 } },
+      { "frame": "clothes-shop-table-bl", "x": 82, "y": 326, "collider": { "width": 92, "height": 22 } },
+      { "frame": "clothes-shop-plant", "x": 182, "y": 330, "collider": { "width": 20, "height": 10 } },
+      { "frame": "clothes-shop-plant-b", "x": 330, "y": 330, "collider": { "width": 20, "height": 10 } },
+      { "frame": "clothes-shop-hat-stand", "x": 382, "y": 326, "collider": { "width": 16, "height": 10 } },
+      { "frame": "clothes-shop-mannequins", "x": 448, "y": 328, "collider": { "width": 64, "height": 22 } }
+    ],
+    "background": [
+      { "frame": "clothes-shop-window", "x": 160, "y": 70 },
+      { "frame": "clothes-shop-window", "x": 362, "y": 70 },
+      { "frame": "clothes-shop-hanger-sign", "x": 256, "y": 64 },
+      { "frame": "clothes-shop-checkout-sign", "x": 452, "y": 62 },
+      { "frame": "clothes-shop-mat", "x": 256, "y": 352 }
+    ]
+  },
+  "pet_shop": {
+    "spawn": { "x": 256, "y": 300 },
+    "exit": { "x": 214, "y": 362, "width": 84, "height": 22 },
+    "walls": [
+      { "x": 0, "y": 0, "width": 512, "height": 100 },
+      { "x": 0, "y": 0, "width": 14, "height": 384 },
+      { "x": 498, "y": 0, "width": 14, "height": 384 },
+      { "x": 0, "y": 333, "width": 212, "height": 51 },
+      { "x": 300, "y": 333, "width": 212, "height": 51 }
+    ],
+    "interactions": [
+      {
+        "kind": "checkout",
+        "key": "O",
+        "label": "Checkout",
+        "area": { "x": 428, "y": 100, "width": 48, "height": 76 },
+        "prompt": { "x": 432, "y": 194 }
+      }
+    ],
+    "furniture": [
+      { "frame": "pet-shop-food-shelf", "x": 78, "y": 148, "collider": { "width": 104, "height": 46 } },
+      { "frame": "pet-shop-aquarium", "x": 256, "y": 151, "collider": { "width": 80, "height": 40 } },
+      { "frame": "pet-shop-belt", "x": 411, "y": 151, "collider": { "width": 36, "height": 16 } },
+      { "frame": "pet-shop-kiosk", "x": 452, "y": 151, "collider": { "width": 40, "height": 46 } },
+      { "frame": "pet-shop-cat-tree", "x": 60, "y": 251, "collider": { "width": 60, "height": 24 } },
+      { "frame": "pet-shop-dog-beds", "x": 187, "y": 236, "collider": { "width": 100, "height": 24 } },
+      { "frame": "pet-shop-hamster-table", "x": 334, "y": 241, "collider": { "width": 50, "height": 20 } },
+      { "frame": "pet-shop-plant-big", "x": 386, "y": 236, "collider": { "width": 20, "height": 10 } },
+      { "frame": "pet-shop-plant", "x": 481, "y": 238, "collider": { "width": 20, "height": 10 } },
+      { "frame": "pet-shop-plant-big", "x": 35, "y": 333, "collider": { "width": 20, "height": 10 } },
+      { "frame": "pet-shop-toy-shelf", "x": 109, "y": 331, "collider": { "width": 92, "height": 22 } },
+      { "frame": "pet-shop-plant", "x": 181, "y": 330, "collider": { "width": 20, "height": 10 } },
+      { "frame": "pet-shop-plant", "x": 328, "y": 331, "collider": { "width": 20, "height": 10 } },
+      { "frame": "pet-shop-bowl-stand", "x": 404, "y": 330, "collider": { "width": 56, "height": 16 } },
+      { "frame": "pet-shop-bird-cage", "x": 468, "y": 333, "collider": { "width": 24, "height": 12 } }
+    ],
+    "background": [
+      { "frame": "clothes-shop-window", "x": 150, "y": 70 },
+      { "frame": "clothes-shop-window", "x": 362, "y": 70 },
+      { "frame": "pet-shop-sign", "x": 256, "y": 64 },
+      { "frame": "pet-shop-checkout-sign", "x": 452, "y": 62 },
+      { "frame": "pet-shop-rug", "x": 256, "y": 288 },
+      { "frame": "pet-shop-mat", "x": 256, "y": 350 }
+    ]
+  },
+  "arcade_shop": {
+    "spawn": { "x": 256, "y": 300 },
+    "exit": { "x": 214, "y": 362, "width": 84, "height": 22 },
+    "walls": [
+      { "x": 0, "y": 0, "width": 512, "height": 108 },
+      { "x": 0, "y": 0, "width": 14, "height": 384 },
+      { "x": 498, "y": 0, "width": 14, "height": 384 },
+      { "x": 0, "y": 333, "width": 212, "height": 51 },
+      { "x": 300, "y": 333, "width": 212, "height": 51 }
+    ],
+    "interactions": [
+      {
+        "kind": "play",
+        "game": "snake",
+        "key": "P",
+        "label": "Play",
+        "area": { "x": 26, "y": 143, "width": 44, "height": 36 },
+        "prompt": { "x": 48, "y": 196 }
+      },
+      {
+        "kind": "play",
+        "game": "tic-tac-toe",
+        "key": "P",
+        "label": "Play",
+        "area": { "x": 82, "y": 150, "width": 46, "height": 36 },
+        "prompt": { "x": 105, "y": 203 }
+      },
+      {
+        "kind": "play",
+        "game": "memory",
+        "key": "P",
+        "label": "Play",
+        "area": { "x": 140, "y": 149, "width": 46, "height": 36 },
+        "prompt": { "x": 163, "y": 202 }
+      }
+    ],
+    "furniture": [
+      { "frame": "arcade-shop-cabinet-space", "x": 48, "y": 143, "collider": { "width": 44, "height": 34 } },
+      { "frame": "arcade-shop-cabinet-jump", "x": 105, "y": 150, "collider": { "width": 46, "height": 40 } },
+      { "frame": "arcade-shop-cabinet-race", "x": 163, "y": 149, "collider": { "width": 46, "height": 40 } },
+      { "frame": "arcade-shop-prize-case", "x": 256, "y": 154, "collider": { "width": 80, "height": 46 } },
+      { "frame": "arcade-shop-plush-shelf", "x": 337, "y": 136, "collider": { "width": 76, "height": 28 } },
+      { "frame": "arcade-shop-stool", "x": 374, "y": 231, "collider": { "width": 16, "height": 10 } },
+      { "frame": "arcade-shop-table", "x": 406, "y": 231, "collider": { "width": 20, "height": 10 } },
+      { "frame": "arcade-shop-stool", "x": 440, "y": 231, "collider": { "width": 16, "height": 10 } },
+      { "frame": "arcade-shop-plant", "x": 480, "y": 222, "collider": { "width": 20, "height": 10 } },
+      { "frame": "arcade-shop-plant-big", "x": 37, "y": 333, "collider": { "width": 20, "height": 10 } },
+      { "frame": "arcade-shop-gumball", "x": 335, "y": 333, "collider": { "width": 20, "height": 10 } }
+    ],
+    "background": [
+      { "frame": "arcade-shop-window", "x": 149, "y": 71 },
+      { "frame": "arcade-shop-window", "x": 360, "y": 71 },
+      { "frame": "arcade-shop-sign", "x": 256, "y": 70 },
+      { "frame": "arcade-shop-rug", "x": 165, "y": 253 },
+      { "frame": "arcade-shop-mat", "x": 256, "y": 350 }
+    ]
+  },
+  "my_house": {
+    "spawn": { "x": 256, "y": 300 },
+    "exit": { "x": 214, "y": 362, "width": 84, "height": 22 },
+    "walls": [
+      { "x": 0, "y": 0, "width": 512, "height": 122 },
+      { "x": 0, "y": 0, "width": 14, "height": 384 },
+      { "x": 498, "y": 0, "width": 14, "height": 384 },
+      { "x": 0, "y": 333, "width": 212, "height": 51 },
+      { "x": 300, "y": 333, "width": 212, "height": 51 }
+    ],
+    "interactions": [
+      {
+        "kind": "about",
+        "key": "O",
+        "label": "Read about me",
+        "area": { "x": 14, "y": 262, "width": 124, "height": 71 },
+        "prompt": { "x": 96, "y": 250 }
+      }
+    ],
+    "badge": { "x": 56, "y": 255 },
+    "petRest": { "x": 365, "y": 232 },
+    "petPrompt": { "x": 256, "y": 316 },
+    "furniture": [
+      { "frame": "my-house-dining", "x": 84, "y": 206, "collider": { "width": 85, "height": 40 } },
+      { "frame": "my-house-fireplace", "x": 254, "y": 138, "collider": { "width": 66, "height": 18 } },
+      { "frame": "my-house-nightstand", "x": 450, "y": 152, "collider": { "width": 22, "height": 14 } },
+      { "frame": "my-house-bed", "x": 404, "y": 186, "collider": { "width": 62, "height": 48 } },
+      { "frame": "my-house-plant", "x": 486, "y": 214, "collider": { "width": 20, "height": 10 } },
+      { "frame": "my-house-sofa", "x": 254, "y": 218, "collider": { "width": 74, "height": 18 } },
+      { "frame": "my-house-armchair-west", "x": 330, "y": 262, "collider": { "width": 26, "height": 20 } },
+      { "frame": "my-house-coffee-table-straight", "x": 256, "y": 264, "collider": { "width": 46, "height": 16 } },
+      { "frame": "my-house-desk", "x": 56, "y": 330, "collider": { "width": 70, "height": 26 } },
+      { "frame": "my-house-plant-b", "x": 474, "y": 318, "collider": { "width": 20, "height": 10 } },
+      { "frame": "my-house-plant", "x": 190, "y": 330, "collider": { "width": 20, "height": 10 } },
+      { "frame": "my-house-plant-b", "x": 322, "y": 330, "collider": { "width": 20, "height": 10 } }
+    ],
+    "background": [
+      { "frame": "my-house-window", "x": 84, "y": 62 },
+      { "frame": "my-house-jar-shelf", "x": 182, "y": 62 },
+      { "frame": "my-house-painting", "x": 318, "y": 66 },
+      { "frame": "my-house-window", "x": 404, "y": 62 },
+      { "frame": "my-house-rug-bed", "x": 404, "y": 192 },
+      { "frame": "my-house-rug-big", "x": 254, "y": 302 },
+      { "frame": "my-house-mat", "x": 256, "y": 352 }
+    ]
+  }
+}

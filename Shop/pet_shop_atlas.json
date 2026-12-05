@@ -4,24 +4,24 @@
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 180,
-        "h": 180
+        "w": 156,
+        "h": 156
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 180,
-        "h": 180
+        "w": 156,
+        "h": 156
       },
       "sourceSize": {
-        "w": 180,
-        "h": 180
+        "w": 156,
+        "h": 156
       },
       "pivot": {
         "x": 0.5,
-        "y": 1.0
+        "y": 1
       }
     }
   },
@@ -29,8 +29,8 @@
     "image": "pet_shop.png",
     "format": "RGBA8888",
     "size": {
-      "w": 180,
-      "h": 180
+      "w": 156,
+      "h": 156
     },
     "scale": "1"
   }

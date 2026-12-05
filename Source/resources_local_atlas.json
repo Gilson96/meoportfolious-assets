@@ -1,0 +1,61 @@
+{
+  "frames": {
+    "rocks-small": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 22
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 22
+      },
+      "sourceSize": {
+        "w": 27,
+        "h": 22
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    },
+    "rocks-medium": {
+      "frame": {
+        "x": 28,
+        "y": 0,
+        "w": 35,
+        "h": 28
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 35,
+        "h": 28
+      },
+      "sourceSize": {
+        "w": 35,
+        "h": 28
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
+  },
+  "meta": {
+    "image": "resources_local.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 63,
+      "h": 28
+    },
+    "scale": "1"
+  }
+}

@@ -4,33 +4,33 @@
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 182,
-        "h": 173
+        "w": 164,
+        "h": 156
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 182,
-        "h": 173
+        "w": 164,
+        "h": 156
       },
       "sourceSize": {
-        "w": 182,
-        "h": 173
+        "w": 164,
+        "h": 156
       },
       "pivot": {
         "x": 0.5,
-        "y": 1.0
+        "y": 1
       }
     }
   },
   "meta": {
-    "image": "pizzeria.png",
+    "image": "pizza_shop.png",
     "format": "RGBA8888",
     "size": {
-      "w": 182,
-      "h": 173
+      "w": 164,
+      "h": 156
     },
     "scale": "1"
   }

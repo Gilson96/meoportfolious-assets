@@ -4,33 +4,33 @@
       "frame": {
         "x": 0,
         "y": 0,
-        "w": 216,
-        "h": 210
+        "w": 194,
+        "h": 189
       },
       "rotated": false,
       "trimmed": false,
       "spriteSourceSize": {
         "x": 0,
         "y": 0,
-        "w": 216,
-        "h": 210
+        "w": 194,
+        "h": 189
       },
       "sourceSize": {
-        "w": 216,
-        "h": 210
+        "w": 194,
+        "h": 189
       },
       "pivot": {
         "x": 0.5,
-        "y": 1.0
+        "y": 1
       }
     }
   },
   "meta": {
-    "image": "my-house.png",
+    "image": "my_house.png",
     "format": "RGBA8888",
     "size": {
-      "w": 216,
-      "h": 210
+      "w": 194,
+      "h": 189
     },
     "scale": "1"
   }
