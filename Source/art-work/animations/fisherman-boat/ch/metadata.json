@@ -1,0 +1,50 @@
+{
+  "group_id": "9e997070-f9fe-4449-9a52-79cd8ba38a27",
+  "states": [
+    {
+      "character": {
+        "id": "3b731917-bcbc-4903-aa12-5395c2d7f593",
+        "name": "Idle",
+        "prompt": "Friendly old fisherman, top-down RPG style in the visual tradition of Stardew Valley: warm rich color palette, soft directional lighting from the upper-left with gentle shading, elderly man with white beard and white hair, wide straw hat, olive green fishing vest over a cream shirt, brown trousers and rubber boots, sitting down holding a long wooden fishing rod, viewed from a low top-down 3/4 angle",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-05T13:59:36.948748+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "fishing": {
+            "west": [
+              "Idle/animations/fishing/west/frame_000.png",
+              "Idle/animations/fishing/west/frame_001.png",
+              "Idle/animations/fishing/west/frame_002.png",
+              "Idle/animations/fishing/west/frame_003.png",
+              "Idle/animations/fishing/west/frame_004.png",
+              "Idle/animations/fishing/west/frame_005.png",
+              "Idle/animations/fishing/west/frame_006.png",
+              "Idle/animations/fishing/west/frame_007.png",
+              "Idle/animations/fishing/west/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-05T14:02:20.372495"
+}

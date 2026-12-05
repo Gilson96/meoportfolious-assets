@@ -1,0 +1,9 @@
+{
+  "name": "tree",
+  "frameWidth": 95,
+  "frameHeight": 105,
+  "frameCount": 8,
+  "frameRate": 8,
+  "source": "resources_packed atlas frame 'tree' (x=163,y=2,w=95,h=105)",
+  "loop": true
+}

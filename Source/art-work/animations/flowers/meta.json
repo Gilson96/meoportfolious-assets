@@ -1,0 +1,54 @@
+{
+  "animations": [
+    {
+      "name": "flower-bush",
+      "file": "flower-bush.png",
+      "frameWidth": 28,
+      "frameHeight": 24,
+      "frameCount": 16,
+      "frameRate": 10,
+      "repeat": -1,
+      "sourceAtlasFrame": "flower-bush"
+    },
+    {
+      "name": "flower-field-poppy",
+      "file": "flower-field-poppy.png",
+      "frameWidth": 117,
+      "frameHeight": 107,
+      "frameCount": 16,
+      "frameRate": 8,
+      "repeat": -1,
+      "sourceAtlasFrame": "flower-field-poppy"
+    },
+    {
+      "name": "flower-field-lupine",
+      "file": "flower-field-lupine.png",
+      "frameWidth": 116,
+      "frameHeight": 114,
+      "frameCount": 16,
+      "frameRate": 8,
+      "repeat": -1,
+      "sourceAtlasFrame": "flower-field-lupine"
+    },
+    {
+      "name": "flower-field-sunflower",
+      "file": "flower-field-sunflower.png",
+      "frameWidth": 117,
+      "frameHeight": 113,
+      "frameCount": 16,
+      "frameRate": 8,
+      "repeat": -1,
+      "sourceAtlasFrame": "flower-field-sunflower"
+    },
+    {
+      "name": "flower-field-wild",
+      "file": "flower-field-wild.png",
+      "frameWidth": 117,
+      "frameHeight": 109,
+      "frameCount": 16,
+      "frameRate": 8,
+      "repeat": -1,
+      "sourceAtlasFrame": "flower-field-wild"
+    }
+  ]
+}

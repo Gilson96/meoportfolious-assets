@@ -1,0 +1,10 @@
+{
+  "name": "lake",
+  "frameWidth": 300,
+  "frameHeight": 149,
+  "frameCount": 8,
+  "frameRate": 8,
+  "loop": "wraps frame 7 -> 0",
+  "sourceAtlasFrame": "lake",
+  "sourceAtlas": "resources_packed.png"
+}

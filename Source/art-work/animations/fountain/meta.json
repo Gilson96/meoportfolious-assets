@@ -1,0 +1,10 @@
+{
+  "name": "fountain",
+  "frameWidth": 118,
+  "frameHeight": 102,
+  "frameCount": 24,
+  "frameRate": 12,
+  "loop": true,
+  "source": { "atlas": "resources_packed.png", "frame": "fountain", "x": 2, "y": 494, "w": 118, "h": 102 },
+  "notes": "13 PixelLab frames (original + 12 generated) played ping-pong (0..12..1) for a seamless loop."
+}
