@@ -6,6 +6,8 @@
 //                                             speech balloons in Source/speech.json
 //   World/ground.webp                         the map's ground tiles (Map/map.tmj) baked into one image
 //                                             (lossless WebP: ~17 KB where the PNG is 1.5 MB)
+//   UI/spinner.png                            the loading spinner: 8 frames in a row, played by the page
+//                                             with CSS (it shows before any atlas has loaded)
 //   Interiors/<shop>.png + <shop>_atlas.json  "room" (the room with its wall and floor decor baked in)
 //                                             plus the furniture drawn on top of the player
 // Layouts are read from World/layout.json and Interiors/layout.json. Re-run after changing a frame,
@@ -347,4 +349,28 @@ for (const [shop, interior] of Object.entries(readJson('Interiors/layout.json'))
   const pieces = { room: { image: room, pivot: { x: 0, y: 0 } } }
   for (const { frame } of interior.furniture) pieces[frame] = furniture(frame)
   writeAtlas('Interiors', shop, pieces)
+}
+
+// ---- loading spinner: 8 gold pixel dots on a ring; each fades out in 4 steps after its turn, so a
+// bright head runs clockwise. 8 frames side by side, drawn at 2x (56px shown) for HiDPI screens.
+{
+  const DOTS = 8, SIZE = 112, DOT = 16, RING = 38, OUTLINE = 4
+  const canvas = createCanvas(SIZE * DOTS, SIZE)
+  const ctx = canvas.getContext('2d')
+  for (let frame = 0; frame < DOTS; frame++) {
+    for (let dot = 0; dot < DOTS; dot++) {
+      const age = (frame - dot + DOTS) % DOTS
+      ctx.globalAlpha = 1 - (0.85 * Math.floor(age / 2)) / 4
+      const angle = (2 * Math.PI * dot) / DOTS
+      ctx.save()
+      ctx.translate(Math.round(frame * SIZE + SIZE / 2 + Math.sin(angle) * RING), Math.round(SIZE / 2 - Math.cos(angle) * RING))
+      ctx.fillStyle = '#2b1a10'
+      ctx.fillRect(-DOT / 2 - OUTLINE, -DOT / 2 - OUTLINE, DOT + 2 * OUTLINE, DOT + 2 * OUTLINE)
+      ctx.fillStyle = '#f6c445'
+      ctx.fillRect(-DOT / 2, -DOT / 2, DOT, DOT)
+      ctx.restore()
+    }
+  }
+  fs.writeFileSync(at('UI/spinner.png'), await canvas.encode('png'))
+  console.log(`UI/spinner.png  ${canvas.width}x${canvas.height}`)
 }

@@ -15,6 +15,7 @@ Every image, atlas and layout the MeoPortfolious game loads, served by GitHub Pa
 | `Shop/`, `Pet/`, `Player/` | Shop exteriors, pets and outfits, one image and atlas each. The backend's `textureURL` / `atlasURL` point here. |
 | `Games/` | The arcade games, opened in an iframe. |
 | `UI/coin.png`, `Preview/` | The credits icon, and pet/outfit preview images. |
+| `UI/spinner.png` | The loading spinner: 8 frames in a row, played by the page with CSS. **Built.** |
 | `UI/skills/<icon>.svg` | Brand logos for the About and info-board panels (Simple Icons, CC0, in brand colour). The backend's `icon` names pick them; add an SVG here for a new one. |
 
 ## Sources (not loaded by the game)
