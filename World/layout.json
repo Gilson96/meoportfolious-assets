@@ -17,7 +17,7 @@
     },
     "pet_shop": {
       "offsetY": 7,
-      "board": { "x": -59.8, "y": 72.8, "reach": 110 }
+      "board": { "x": 46, "y": 88, "reach": 110 }
     }
   },
   "animations": {
