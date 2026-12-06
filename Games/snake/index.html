@@ -9,7 +9,7 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-         background: #18171c; color: #f2d58a; font-family: 'Press Start 2P', monospace; font-size: 12px; user-select: none; }
+         background: #18171c; color: #f2d58a; font-family: 'Press Start 2P', monospace; font-size: 12px; user-select: none; touch-action: none; }
   canvas { width: min(92vw, 70vh); aspect-ratio: 1; background: #121a14; border: 4px solid #c48a55; image-rendering: pixelated; }
   .hud { display: flex; gap: 24px; }
   .hint { color: #a89868; font-size: 9px; text-align: center; line-height: 1.8; }
@@ -18,7 +18,7 @@
 <body>
 <div class="hud"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div>
 <canvas id="board" width="640" height="640"></canvas>
-<div class="hint">ARROWS / WASD TO MOVE<br>ENTER TO START · ESC TO LEAVE</div>
+<div class="hint" id="hint">ARROWS / WASD TO MOVE<br>ENTER TO START · ESC TO LEAVE</div>
 <script>
 (function () {
   var SIZE = 20, CELL = 32, STEP_MS = 120;
@@ -27,6 +27,8 @@
   var best = Number(localStorage.getItem('snake-best') || 0);
   var snake, dir, nextDir, food, score, alive, timer;
   ctx.imageSmoothingEnabled = false;
+  var touch = window.matchMedia('(pointer: coarse)').matches;
+  if (touch) document.getElementById('hint').innerHTML = 'SWIPE TO MOVE<br>TAP TO START';
 
   // sprites made with PixelLab
   var IMAGES = {};
@@ -87,7 +89,7 @@
     }
     // night look: darken the grass; the apple and snake are drawn on top and stay bright
     ctx.fillStyle = 'rgba(12, 10, 32, 0.68)'; ctx.fillRect(0, 0, 640, 640);
-    if (!snake) { return message('PRESS ENTER'); }
+    if (!snake) { return message(touch ? 'TAP TO START' : 'PRESS ENTER'); }
     ctx.drawImage(IMAGES.apple, food.x * CELL, food.y * CELL, CELL, CELL);
     for (var i = snake.length - 1; i >= 1; i--) {
       ctx.drawImage(IMAGES['snake-body'], snake[i].x * CELL, snake[i].y * CELL, CELL, CELL);
@@ -98,7 +100,7 @@
     ctx.rotate(ANGLES[dir.x + ',' + dir.y] || 0);
     ctx.drawImage(IMAGES['snake-head'], -CELL / 2, -CELL / 2, CELL, CELL);
     ctx.restore();
-    if (!alive) message('GAME OVER');
+    if (!alive) message(touch ? 'TAP TO RETRY' : 'GAME OVER');
   }
 
   function message(text) {
@@ -112,15 +114,38 @@
     ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0]
   };
 
+  function steer(x, y) {
+    if (!alive) return;
+    // a snake cannot turn straight back into itself
+    if (x !== -dir.x || y !== -dir.y) nextDir = { x: x, y: y };
+  }
+
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') { parent.postMessage({ type: 'close-arcade' }, '*'); return; }
     if (event.key === 'Enter' && (!snake || !alive)) { start(); return; }
     var move = KEYS[event.key];
     if (!move || !alive) return;
     event.preventDefault();
-    // a snake cannot turn straight back into itself
-    if (move[0] !== -dir.x || move[1] !== -dir.y) nextDir = { x: move[0], y: move[1] };
+    steer(move[0], move[1]);
   });
+
+  // touch: swipe to steer, tap to start or retry
+  var SWIPE_MIN = 24, origin = null, swiped = false;
+  document.addEventListener('pointerdown', function (event) {
+    origin = { x: event.clientX, y: event.clientY }; swiped = false;
+  });
+  document.addEventListener('pointermove', function (event) {
+    if (!origin) return;
+    var dx = event.clientX - origin.x, dy = event.clientY - origin.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_MIN) return;
+    if (Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? 1 : -1, 0); else steer(0, dy > 0 ? 1 : -1);
+    origin = { x: event.clientX, y: event.clientY }; swiped = true;
+  });
+  document.addEventListener('pointerup', function () {
+    if (origin && !swiped && (!snake || !alive)) start();
+    origin = null;
+  });
+  document.addEventListener('pointercancel', function () { origin = null; });
 
   draw();
 })();
