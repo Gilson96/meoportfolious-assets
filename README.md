@@ -3,9 +3,73 @@
 Every image, atlas and layout the MeoPortfolious game loads, served by GitHub Pages
 (`https://gilson96.github.io/meoportfolious-assets`, the game's `VITE_ASSETS_URL`).
 
+## Gallery
+
+A look at what the game loads, straight from this repo.
+
+### Shops
+
+<table>
+  <tr>
+    <td align="center"><img src="Shop/clothes_shop.png" alt="Clothes shop exterior" height="120"><br><sub>Clothes shop</sub></td>
+    <td align="center"><img src="Shop/pet_shop.png" alt="Pet shop exterior" height="120"><br><sub>Pet shop</sub></td>
+    <td align="center"><img src="Shop/arcade_shop.png" alt="Arcade exterior" height="120"><br><sub>Arcade</sub></td>
+    <td align="center"><img src="Shop/my_house.png" alt="My House exterior" height="120"><br><sub>My House</sub></td>
+  </tr>
+</table>
+
+### Outfits
+
+<table>
+  <tr>
+    <td align="center"><img src="Preview/casual_hoodie_set.png" alt="Casual hoodie outfit" width="110"><br><sub>Casual hoodie</sub></td>
+    <td align="center"><img src="Preview/denim_set.png" alt="Denim outfit" width="110"><br><sub>Denim</sub></td>
+    <td align="center"><img src="Preview/festival_set.png" alt="Festival outfit" width="110"><br><sub>Festival</sub></td>
+    <td align="center"><img src="Preview/formal_suit_set.png" alt="Formal suit outfit" width="110"><br><sub>Formal suit</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Preview/rain_gear_set.png" alt="Rain gear outfit" width="110"><br><sub>Rain gear</sub></td>
+    <td align="center"><img src="Preview/sporty_tracksuit_set.png" alt="Sporty tracksuit outfit" width="110"><br><sub>Sporty tracksuit</sub></td>
+    <td align="center"><img src="Preview/summer_dress_set.png" alt="Summer dress outfit" width="110"><br><sub>Summer dress</sub></td>
+    <td align="center"><img src="Preview/winter_coat_set.png" alt="Winter coat outfit" width="110"><br><sub>Winter coat</sub></td>
+  </tr>
+</table>
+
+### Pets
+
+<table>
+  <tr>
+    <td align="center"><img src="Preview/bear_cub.png" alt="Bear cub pet" width="110"><br><sub>Bear cub</sub></td>
+    <td align="center"><img src="Preview/corgi.png" alt="Corgi pet" width="110"><br><sub>Corgi</sub></td>
+    <td align="center"><img src="Preview/golden_retriever.png" alt="Golden retriever pet" width="110"><br><sub>Golden retriever</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Preview/lion_cub.png" alt="Lion cub pet" width="110"><br><sub>Lion cub</sub></td>
+    <td align="center"><img src="Preview/orange_tabby_cat.png" alt="Orange tabby cat pet" width="110"><br><sub>Orange tabby cat</sub></td>
+    <td align="center"><img src="Preview/pony.png" alt="Pony pet" width="110"><br><sub>Pony</sub></td>
+  </tr>
+</table>
+
+### Shop interiors
+
+Each interior is one atlas sheet: the empty room in the top-left, followed by the furniture pieces the game places and sorts at run time.
+
+<table>
+  <tr>
+    <td align="center"><img src="Interiors/clothes_shop.png" alt="Clothes shop interior atlas" width="380"><br><sub>Clothes shop</sub></td>
+    <td align="center"><img src="Interiors/pet_shop.png" alt="Pet shop interior atlas" width="380"><br><sub>Pet shop</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Interiors/arcade_shop.png" alt="Arcade interior atlas" width="380"><br><sub>Arcade</sub></td>
+    <td align="center"><img src="Interiors/my_house.png" alt="My House interior atlas" width="380"><br><sub>My House</sub></td>
+  </tr>
+</table>
+
 ## How it was built
 
-This project is AI-assisted. I designed the architecture across the three repositories using AI to write part of the code and the art.
+This is an AI-assisted project. I designed the architecture across the three repositories and used AI tools to help with parts of the implementation and pixel-art generation.
+
+The characters, buildings, pets and scenery were generated with [PixelLab](https://www.pixellab.ai). The raw output is in `Source/art-work/`, and the build scripts in `tools/` turn the pieces into the atlases the game loads.
 
 ## What the game loads
 
