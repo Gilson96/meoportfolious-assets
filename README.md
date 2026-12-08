@@ -3,6 +3,10 @@
 Every image, atlas and layout the MeoPortfolious game loads, served by GitHub Pages
 (`https://gilson96.github.io/meoportfolious-assets`, the game's `VITE_ASSETS_URL`).
 
+## How it was built
+
+This project is AI-assisted. I designed the architecture across the three repositories using AI to write part of the code and the art.
+
 ## What the game loads
 
 | Path | What it is |
